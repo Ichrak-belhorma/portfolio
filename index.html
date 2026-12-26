@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ichrak Belhorma, stage en data à partir d'avril 2027</title>
+<meta name="description" content="Étudiante en L3 Informatique. Projets data sur le métro et l'électricité en Île-de-France : Python, SQL, Power BI, scikit-learn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="name" href="#">Ichrak Belhorma</a>
+  <nav>
+    <a href="#projets">Projets</a>
+    <a href="https://github.com/Ichrak-belhorma">GitHub</a>
+    <a href="https://www.linkedin.com/in/ichrak-belhorma">LinkedIn</a>
+    <a id="cv" href="cv-ichrak-belhorma.pdf" hidden>CV (PDF)</a>
+    <a class="mail" href="mailto:belhorma.ichrak@gmail.com">M'écrire</a>
+  </nav>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div class="intro">
+  <div>
+  <h1>Je cherche un stage en data. Voici ce que je fais avec des données réelles.</h1>
+  <p class="lead">Étudiante en L3 Informatique à l'Université de Picardie Jules Verne. Disponible à partir du 12 avril 2027, pour 3 à 4 mois, en Île-de-France ou à Amiens.</p>
+  </div>
+  <img class="portrait" src="photo.jpg" alt="Portrait d'Ichrak Belhorma" width="640" height="640">
+  </div>
+
+  <figure class="pulse">
+    <div class="switch" role="group" aria-label="Choisir les données">
+      <button data-set="metro" aria-pressed="true">Métro et RER</button>
+      <button data-set="elec" aria-pressed="false">Électricité</button>
+    </div>
+    <p class="readout" aria-live="polite"><strong id="r-val"></strong><span id="r-txt"></span></p>
+    <svg id="pulse" tabindex="0" role="img" aria-label="Courbe jour par jour. Utilisez les flèches gauche et droite."></svg>
+    <figcaption id="cap"></figcaption>
+  </figure>
+</section>
+
+<div id="projets">
+<article class="project metro">
+  <div class="wrap grid">
+    <div>
+      <h2>Qu'est-ce qui change dans les gares le week-end ?</h2>
+      <p class="answer">La Défense perd 41 % de ses validations le samedi. Châtelet en gagne 11 %.</p>
+      <dl>
+        <dt>Données</dt><dd>464 229 lignes d'Île-de-France Mobilités, avril à juin 2026</dd>
+        <dt>Travail</dt><dd>Nettoyage avec Pandas, requêtes SQL, tableau de bord Power BI avec une mesure DAX</dd>
+        <dt>Limite</dt><dd>On compte des validations à l'entrée, pas des voyageurs</dd>
+      </dl>
+      <p><a href="https://github.com/Ichrak-belhorma/frequentation-reseau-ferre-idf">Voir le code et le tableau de bord</a></p>
+    </div>
+    <div class="viz">
+      <div class="switch" role="group" aria-label="Jour comparé">
+        <button data-jour="semaine" aria-pressed="true">Jour de semaine</button>
+        <button data-jour="samedi" aria-pressed="false">Samedi</button>
+      </div>
+      <ol id="gares" class="bars"></ol>
+      <p class="note">Validations moyennes par jour, dans les 10 gares les plus chargées du trimestre.</p>
+    </div>
+  </div>
+</article>
+
+<article class="project energy">
+  <div class="wrap grid">
+    <div>
+      <h2>Peut-on prévoir l'électricité consommée demain ?</h2>
+      <p class="answer">Oui, avec 3,3 % d'erreur moyenne sur 2025, une année que le modèle n'avait pas vue.</p>
+      <dl>
+        <dt>Données</dt><dd>5 ans de mesures RTE (éCO2mix), de 2021 à 2025</dd>
+        <dt>Travail</dt><dd>Python, SQL, forêt aléatoire avec scikit-learn, apprentissage sur 2021 à 2024</dd>
+        <dt>Limite</dt><dd>La météo n'est pas encore prise en compte, l'erreur monte en hiver</dd>
+      </dl>
+      <p><a href="https://github.com/Ichrak-belhorma/consommation-electrique-idf">Voir le code</a></p>
+    </div>
+    <div class="viz">
+      <h3>Erreur moyenne en 2025 (plus court = mieux)</h3>
+      <ul class="bars static">
+        <li><span>Comme la semaine d'avant</span><i style="--w:100%"></i><b>580 MW</b></li>
+        <li><span>Comme la veille</span><i style="--w:63%"></i><b>366 MW</b></li>
+        <li class="win"><span>Mon modèle</span><i style="--w:44%"></i><b>258 MW</b></li>
+      </ul>
+      <p class="note">30 % d'erreur en moins que la meilleure des deux méthodes simples.</p>
+      <h3>Consommation moyenne par mois (MW)</h3>
+      <div id="mois" class="cols"></div>
+    </div>
+  </div>
+</article>
+
+<article class="project winback">
+  <div class="wrap grid">
+    <div>
+      <h2>Comment faire revenir les clients qui partent ?</h2>
+      <p class="answer">Une application qui segmente les clients, puis les relance sans les harceler.</p>
+      <dl>
+        <dt>Données</dt><dd>Environ 2 000 clients et 8 000 commandes simulés</dd>
+        <dt>Travail</dt><dd>Segmentation RFM, API Django, tableau de bord React, Docker</dd>
+        <dt>Limite</dt><dd>Données simulées : pas encore de résultat sur de vrais clients</dd>
+      </dl>
+      <p><a href="https://github.com/Ichrak-belhorma/winback-loyalty-engine">Voir le code</a></p>
+    </div>
+    <ol class="flow">
+      <li><strong>Classer</strong> chaque client selon la date, le nombre et le montant de ses commandes</li>
+      <li><strong>Relancer</strong> après 60 jours sans commande, avec une offre qui augmente</li>
+      <li><strong>Protéger</strong> : désinscription, heures calmes et limite par semaine avant chaque envoi</li>
+      <li><strong>Mesurer</strong> la part de clients revenus dans un tableau de bord</li>
+    </ol>
+  </div>
+</article>
+</div>
+
+<section class="wrap more">
+  <div>
+    <h2>Expérience</h2>
+    <p><strong>Nucery</strong>, assistante marketing et analyse de données, 2025.</p>
+    <p>J'ai automatisé la veille de vidéos TikTok : une tâche de plus de 6 h par jour ramenée à 1 h. J'ai ensuite analysé les hashtags et les formats qui reviennent avec l'API OpenAI.</p>
+  </div>
+  <div>
+    <h2>Compétitions</h2>
+    <ul>
+      <li><strong>Hult Prize 2026</strong> : 1re place campus et régionale, finale nationale</li>
+      <li><strong>Hackathon INESIT 2026</strong> : 1re place</li>
+      <li><strong>Meet The Lead 2025</strong> : 1re place régionale, en 48 h</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Outils</h2>
+    <p>Python, Pandas, NumPy, SQL, PostgreSQL, MySQL, Power BI, DAX, Excel, Matplotlib, scikit-learn, Git, Docker, Java, JavaScript.</p>
+    <p>Développement assisté par IA : prompting, Claude Code, Codex.</p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <h2>Une offre de stage, une question sur un projet ?</h2>
+  <p><a href="mailto:belhorma.ichrak@gmail.com">belhorma.ichrak@gmail.com</a></p>
+  <p class="note">Données : Île-de-France Mobilités (ODbL) et RTE via ODRÉ (Licence Ouverte).</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
